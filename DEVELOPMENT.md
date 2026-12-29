@@ -6,7 +6,9 @@ Planning only. The overall architectural direction was approved on
 29 December 2026: one application and domain, a shared parent identity with
 distinct divisions, initial repository-managed content, and manual enquiries
 and payment links without integrated checkout. Detailed design, provider and
-implementation decisions remain open. No website has been built.
+implementation decisions remain open. The initial Next.js foundation,
+homepage and introductory division pages are implemented; their portfolios
+and enquiry workflows are still to come.
 
 ## Company and scope
 
@@ -57,8 +59,9 @@ names include Turquoise Time Capsule, Cobbled Colours and Golden Horizon.
   or private uploads require it.
 - A transactional email provider for enquiries. Design delivery failures,
   spam controls and secure upload handling before forms go live.
-- Tailwind CSS is recommended, not yet approved; CSS modules are an
-  alternative. Choose the styling approach alongside the design system.
+- The initial design uses plain CSS and shared design tokens to avoid an
+  additional styling dependency. Tailwind or CSS modules can be reconsidered
+  as the application grows.
 - Accessible semantic UI, search metadata, performance monitoring and
   privacy-conscious analytics. Authentication can be introduced with a
   future private administration area.
@@ -82,10 +85,10 @@ treatment. A standalone monogram remains open for discussion. Division
 navigation and interactions must work with touch and keyboard as well as
 hover.
 
-Proposed theme behaviour: respect the visitor's system preference on their
-first visit, fall back to dark when no preference is available, and persist
-subsequent choices. Both themes need accessible contrast, a global toggle and
-no initial theme flash. Confirm this interpretation before implementation.
+The initial theme respects the visitor's system preference on their first
+visit, falls back to dark when no preference is available, and persists an
+explicit choice locally. The global toggle and both colour schemes are in
+place; continue checking contrast and behaviour as new components are added.
 
 ## Enquiries and privacy
 
@@ -97,12 +100,12 @@ abuse prevention for all enquiry forms.
 
 ## Roadmap
 
-1. Establish the repository and agree the technical foundation.
-2. Develop brand concepts and the global design system.
-3. Build the homepage and division navigation.
-4. Develop PRINTS.
-5. Develop STUDIOS.
-6. Develop DESIGNS.
+1. Establish the repository and technical foundation (initial version done).
+2. Develop brand concepts and the global design system (initial version done).
+3. Build the homepage and division navigation (initial version done).
+4. Develop PRINTS beyond its introductory page.
+5. Develop STUDIOS beyond its introductory page.
+6. Develop DESIGNS beyond its introductory page.
 7. Add enquiry and email functionality, including safe uploads.
 8. Evaluate administration and content management based on actual needs.
 9. Complete SEO, performance, accessibility and testing checks.
@@ -122,6 +125,6 @@ are promising early additions; testimonials require permission.
 - Standalone monogram, typography, exact accent shades and light-theme logo
   treatment.
 - Initial content, launch scope and final URL structure.
-- Theme precedence and accessibility targets.
+- Accessibility targets and refinement of the theme system.
 - Enquiry workflows, email provider, upload handling and retention.
 - Analytics, hosting configuration and any future administration needs.

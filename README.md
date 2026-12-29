@@ -8,14 +8,26 @@ platform.
 
 ## Project status
 
-The project is in the planning stage. The architecture and design direction
-have not yet been approved, and the website has not been built.
+The first website foundation is in place: a homepage and introductory
+PRINTS, STUDIOS and DESIGNS pages. The division portfolios, enquiries and
+other planned features are not yet built.
 
 See [DEVELOPMENT.md](./DEVELOPMENT.md) for the proposed architecture, roadmap
 and decisions to make before implementation.
 
+## Local development
+
+Requires Node.js 20.9 or later and npm.
+
+```sh
+npm install
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000). Run `npm run lint` and
+`npm run build` to check the application.
+
 ## Deployment
 
-Vercel is the proposed hosting platform. Deployment configuration and setup
-instructions will be added when the application foundation is approved and
-built.
+The Next.js application is ready to be connected to Vercel. A production
+domain, content and launch configuration are still to be agreed.
