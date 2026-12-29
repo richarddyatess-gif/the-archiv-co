@@ -1,14 +1,17 @@
 import type { Metadata } from "next";
 import { DivisionPage } from "@/components/division-page";
 import { Reveal } from "@/components/reveal";
+import { PortfolioImage } from "@/components/portfolio-image";
 import { divisions } from "@/lib/divisions";
+import { getPhotographs } from "@/sanity/content";
 
 export const metadata: Metadata = {
   title: "STUDIOS",
   description: "Photography and visual stories from THE ARCHIV CO. STUDIOS.",
 };
 
-export default function StudiosPage() {
+export default async function StudiosPage() {
+  const photographs = await getPhotographs();
   return (
     <DivisionPage division={divisions[1]}>
       <section className="studios-hero">
@@ -31,10 +34,21 @@ export default function StudiosPage() {
         <Reveal>
           <div className="photo-heading">
             <div><p className="eyebrow">THE PHOTOGRAPHY GALLERY / 01</p><h2>Look a little<br /><em>closer.</em></h2></div>
-            <p>A space for visual stories. Original photography will be added here soon.</p>
+            <p>{photographs?.length ? "A space for visual stories and the details in between." : "A space for visual stories. Original photography will be added here soon."}</p>
           </div>
         </Reveal>
-        <div className="contact-sheet">
+        {photographs && photographs.length > 0 ? (
+          <div className="photo-wall">
+            {photographs.map((photo) => (
+              <Reveal key={photo._id}>
+                <figure>
+                  <div className="photo-wall-image"><PortfolioImage image={photo.image} sizes="(max-width: 700px) 46vw, 33vw" /></div>
+                  <figcaption><span>{photo.title}</span>{photo.caption && <span>{photo.caption}</span>}</figcaption>
+                </figure>
+              </Reveal>
+            ))}
+          </div>
+        ) : <div className="contact-sheet">
           {[1, 2, 3, 4].map((number) => (
             <Reveal key={number} className={`contact-item contact-item-${number}`}>
               <figure>
@@ -43,7 +57,7 @@ export default function StudiosPage() {
               </figure>
             </Reveal>
           ))}
-        </div>
+        </div>}
       </section>
 
       <section className="studios-note content-section">

@@ -1,14 +1,17 @@
 import type { Metadata } from "next";
 import { DivisionPage } from "@/components/division-page";
 import { Reveal } from "@/components/reveal";
+import { ProjectCarousel } from "@/components/project-carousel";
 import { divisions } from "@/lib/divisions";
+import { getDesignProjects } from "@/sanity/content";
 
 export const metadata: Metadata = {
   title: "DESIGNS",
   description: "Logo design, visual branding and web design from THE ARCHIV CO. DESIGNS.",
 };
 
-export default function DesignsPage() {
+export default async function DesignsPage() {
+  const projects = await getDesignProjects();
   return (
     <DivisionPage division={divisions[2]}>
       <section className="designs-hero">
@@ -25,10 +28,10 @@ export default function DesignsPage() {
         <Reveal>
           <div className="section-heading">
             <div><p className="eyebrow">THE PORTFOLIO / SELECTED WORK</p><h2>More than<br /><em>a mark.</em></h2></div>
-            <p>Every identity has a story behind it. Logo projects and their creative thinking will appear here soon.</p>
+            <p>{projects?.length ? "Every identity has a story behind it. Explore the thinking behind the work." : "Every identity has a story behind it. Logo projects and their creative thinking will appear here soon."}</p>
           </div>
         </Reveal>
-        <div className="project-grid">
+        {projects && projects.length > 0 ? <ProjectCarousel projects={projects} /> : <><div className="project-grid">
           {[1, 2].map((number) => (
             <Reveal key={number}>
               <article className="project-card">
@@ -38,7 +41,7 @@ export default function DesignsPage() {
             </Reveal>
           ))}
         </div>
-        <p className="fine-print">The graphics above are layout studies, not client logos or finished projects.</p>
+        <p className="fine-print">The graphics above are layout studies, not client logos or finished projects.</p></>}
       </section>
 
       <section className="design-services content-section">
