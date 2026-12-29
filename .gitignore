@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+.pnp.*
+
+# Next.js and build output
+.next/
+out/
+build/
+dist/
+*.tsbuildinfo
+
+# Local environment and deployment configuration
+.env*
+!.env.example
+.vercel/
+
+# Logs and system files
+*.log
+.DS_Store
+Thumbs.db
