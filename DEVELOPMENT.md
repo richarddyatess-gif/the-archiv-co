@@ -2,9 +2,11 @@
 
 ## Status
 
-Planning only. The proposals below are starting points for discussion, not
-approved implementation decisions. This document should be updated as
-decisions are made and work progresses.
+Planning only. The overall architectural direction was approved on
+29 December 2026: one application and domain, a shared parent identity with
+distinct divisions, initial repository-managed content, and manual enquiries
+and payment links without integrated checkout. Detailed design, provider and
+implementation decisions remain open. No website has been built.
 
 ## Company and scope
 
@@ -29,9 +31,11 @@ tokens, and restrained division-specific accents. Proposed routes:
 | `/` | Company introduction and division gateways |
 | `/prints` | Artwork and featured collections |
 | `/prints/collections` | Curated print collections |
+| `/prints/collections/[slug]` | Individual collection (proposed) |
 | `/prints/artwork/[slug]` | Artwork details, options and enquiry |
 | `/studios` | Commission introduction |
-| `/studios/portfolio` | Commission portfolio and individual projects |
+| `/studios/portfolio` | Commission portfolio |
+| `/studios/portfolio/[slug]` | Individual commission project (proposed) |
 | `/studios/commissions` | Process and enquiry |
 | `/designs` | Branding services and projects |
 | `/designs/projects/[slug]` | Brand identity case study |
@@ -39,8 +43,9 @@ tokens, and restrained division-specific accents. Proposed routes:
 
 Routes and individual portfolio URLs remain open to review. Content should
 have separate structures for artwork, commission projects and brand case
-studies. Existing collection names include Turquoise Time Capsule, Cobbled
-Colours and Golden Horizon.
+studies. Artwork options and prices may differ by work; enquiries should
+carry the visitor's selection for manual confirmation. Existing collection
+names include Turquoise Time Capsule, Cobbled Colours and Golden Horizon.
 
 ## Proposed technology
 
@@ -52,8 +57,8 @@ Colours and Golden Horizon.
   or private uploads require it.
 - A transactional email provider for enquiries. Design delivery failures,
   spam controls and secure upload handling before forms go live.
-- Tailwind CSS is an option, not a requirement; choose the styling approach
-  alongside the design system.
+- Tailwind CSS is recommended, not yet approved; CSS modules are an
+  alternative. Choose the styling approach alongside the design system.
 - Accessible semantic UI, search metadata, performance monitoring and
   privacy-conscious analytics. Authentication can be introduced with a
   future private administration area.
@@ -70,7 +75,8 @@ dusty lavender for STUDIOS and slate blue for DESIGNS.
 
 The homepage should introduce the company and provide three distinctive but
 related division gateways. The wordmark and standalone monogram require
-concept discussions before a final logo is created.
+concept discussions before a final logo is created. Division navigation and
+interactions must work with touch and keyboard as well as hover.
 
 Proposed theme behaviour: respect the visitor's system preference on their
 first visit, fall back to dark when no preference is available, and persist
@@ -87,14 +93,19 @@ abuse prevention for all enquiry forms.
 
 ## Roadmap
 
-1. Establish the repository and agree the technical and creative direction.
-2. Build the technical foundation and global design system.
+1. Establish the repository and agree the technical foundation.
+2. Develop brand concepts and the global design system.
 3. Build the homepage and division navigation.
-4. Develop PRINTS, STUDIOS and DESIGNS with their respective content.
-5. Add enquiry and email functionality.
-6. Evaluate administration and content management based on actual needs.
-7. Complete SEO, performance, accessibility and testing.
-8. Configure deployment and launch.
+4. Develop PRINTS.
+5. Develop STUDIOS.
+6. Develop DESIGNS.
+7. Add enquiry and email functionality, including safe uploads.
+8. Evaluate administration and content management based on actual needs.
+9. Complete SEO, performance, accessibility and testing checks.
+10. Configure deployment and launch.
+
+Consider accessibility, security and testing throughout development, not only
+at the final review.
 
 Use focused commits at meaningful milestones. Defer customer accounts,
 automated checkout and the photography division until requirements justify
@@ -103,7 +114,7 @@ are promising early additions; testimonials require permission.
 
 ## Decisions awaiting approval
 
-- Technology, styling and content-management approach.
+- Detailed technology, styling and content-management choices.
 - Logo concepts, typography, art direction and division accents.
 - Initial content, launch scope and final URL structure.
 - Theme precedence and accessibility targets.
