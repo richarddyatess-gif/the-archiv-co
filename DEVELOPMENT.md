@@ -72,23 +72,19 @@ Do not add dependencies or services until their purpose is agreed.
 ## Design direction
 
 Premium, minimal and editorial rather than a generic shop or SaaS template.
-The neutral parent identity uses charcoal, warm off-white and generous
-negative space. The selected logo's pink, yellow and blue will distinguish
-the divisions: pink for PRINTS, yellow for STUDIOS and blue for DESIGNS.
-Exact shades and their accessible use in both themes remain to be established.
+The site uses a pure-black background throughout. The selected logo's pink,
+yellow and blue distinguish the divisions: pink for PRINTS, yellow for
+STUDIOS and blue for DESIGNS.
 
-The homepage should introduce the company and provide three distinctive but
-related division gateways. The supplied logo is the chosen primary logo; a
+The homepage shows only three division buttons on a pure-black background,
+with a pointer- and touch-reactive sparkle effect. It has no header or footer.
+The effect is disabled when reduced motion is requested. The supplied logo is
+the chosen primary logo and appears on division pages; a
 [transparent version](./public/brand/the-archiv-co-transparent.png) is
-available. Its white lettering and frames require a suitable light-theme
-treatment. A standalone monogram remains open for discussion. Division
+available. A standalone monogram remains open for discussion. Division
 navigation and interactions must work with touch and keyboard as well as
-hover.
-
-The initial theme respects the visitor's system preference on their first
-visit, falls back to dark when no preference is available, and persists an
-explicit choice locally. The global toggle and both colour schemes are in
-place; continue checking contrast and behaviour as new components are added.
+hover. The earlier light theme and theme toggle were removed at the user's
+request for dark mode throughout.
 
 ## Enquiries and privacy
 
@@ -122,9 +118,8 @@ are promising early additions; testimonials require permission.
 ## Decisions awaiting approval
 
 - Detailed technology, styling and content-management choices.
-- Standalone monogram, typography, exact accent shades and light-theme logo
-  treatment.
+- Standalone monogram, typography and exact accent shades.
 - Initial content, launch scope and final URL structure.
-- Accessibility targets and refinement of the theme system.
+- Accessibility targets and further design refinement.
 - Enquiry workflows, email provider, upload handling and retention.
 - Analytics, hosting configuration and any future administration needs.
