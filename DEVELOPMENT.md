@@ -70,13 +70,17 @@ Do not add dependencies or services until their purpose is agreed.
 
 Premium, minimal and editorial rather than a generic shop or SaaS template.
 The neutral parent identity uses charcoal, warm off-white and generous
-negative space. Proposed subtle accents are muted terracotta for PRINTS,
-dusty lavender for STUDIOS and slate blue for DESIGNS.
+negative space. The selected logo's pink, yellow and blue will distinguish
+the divisions: pink for PRINTS, yellow for STUDIOS and blue for DESIGNS.
+Exact shades and their accessible use in both themes remain to be established.
 
 The homepage should introduce the company and provide three distinctive but
-related division gateways. The wordmark and standalone monogram require
-concept discussions before a final logo is created. Division navigation and
-interactions must work with touch and keyboard as well as hover.
+related division gateways. The supplied logo is the chosen primary logo; a
+[transparent version](./public/brand/the-archiv-co-transparent.png) is
+available. Its white lettering and frames require a suitable light-theme
+treatment. A standalone monogram remains open for discussion. Division
+navigation and interactions must work with touch and keyboard as well as
+hover.
 
 Proposed theme behaviour: respect the visitor's system preference on their
 first visit, fall back to dark when no preference is available, and persist
@@ -115,7 +119,8 @@ are promising early additions; testimonials require permission.
 ## Decisions awaiting approval
 
 - Detailed technology, styling and content-management choices.
-- Logo concepts, typography, art direction and division accents.
+- Standalone monogram, typography, exact accent shades and light-theme logo
+  treatment.
 - Initial content, launch scope and final URL structure.
 - Theme precedence and accessibility targets.
 - Enquiry workflows, email provider, upload handling and retention.
