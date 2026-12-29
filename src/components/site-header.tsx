@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { divisions } from "@/lib/divisions";
-import { ThemeToggle } from "./theme-toggle";
 
 export function SiteHeader({ activeDivision }: { activeDivision: string }) {
   return (
@@ -26,7 +25,6 @@ export function SiteHeader({ activeDivision }: { activeDivision: string }) {
           </Link>
         ))}
       </nav>
-      <ThemeToggle />
     </header>
   );
 }

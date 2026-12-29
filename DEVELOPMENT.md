@@ -14,14 +14,12 @@ and enquiry workflows are still to come.
 
 - **PRINTS:** original artwork, collections, editions and framing options.
   Visitors enquire to purchase; payment links are sent manually.
-- **STUDIOS:** digital artwork and bespoke commissions. Visitors submit a
-  brief for review, including relevant requirements, budget, deadline and
-  optional reference images.
-- **DESIGNS:** logo design and visual branding, with case studies explaining
-  the creative process and an enquiry route for prospective clients.
+- **STUDIOS:** photography and visual stories, presented as a gallery.
+- **DESIGNS:** primarily logo design, plus visual branding and web design,
+  with case studies explaining the creative process.
 
-One company identity should connect the divisions. Photography may be added
-later. Integrated checkout is not part of the current scope.
+One company identity should connect the divisions. Integrated checkout is not
+part of the current scope.
 
 ## Proposed architecture
 
@@ -35,16 +33,15 @@ tokens, and restrained division-specific accents. Proposed routes:
 | `/prints/collections` | Curated print collections |
 | `/prints/collections/[slug]` | Individual collection (proposed) |
 | `/prints/artwork/[slug]` | Artwork details, options and enquiry |
-| `/studios` | Commission introduction |
-| `/studios/portfolio` | Commission portfolio |
-| `/studios/portfolio/[slug]` | Individual commission project (proposed) |
-| `/studios/commissions` | Process and enquiry |
+| `/studios` | Photography gallery |
+| `/studios/portfolio` | Photography portfolio (proposed) |
+| `/studios/portfolio/[slug]` | Individual photography story (proposed) |
 | `/designs` | Branding services and projects |
 | `/designs/projects/[slug]` | Brand identity case study |
 | `/about`, `/journal`, `/contact` | Shared company content |
 
 Routes and individual portfolio URLs remain open to review. Content should
-have separate structures for artwork, commission projects and brand case
+have separate structures for artwork, photography and brand case
 studies. Artwork options and prices may differ by work; enquiries should
 carry the visitor's selection for manual confirmation. Existing collection
 names include Turquoise Time Capsule, Cobbled Colours and Golden Horizon.
@@ -59,10 +56,9 @@ names include Turquoise Time Capsule, Cobbled Colours and Golden Horizon.
   or private uploads require it.
 - A transactional email provider for enquiries. Design delivery failures,
   spam controls and secure upload handling before forms go live.
-- The design uses plain CSS and shared design tokens to avoid an additional
-  styling dependency. CSS and SVG are the first choice for motion; consider
-  Motion only when coordinated animation justifies the dependency. Tailwind
-  or CSS modules can be reconsidered as the application grows.
+- The design uses plain CSS and shared design tokens. Motion supplies
+  viewport-triggered reveals, with a reduced-motion alternative; CSS handles
+  simpler transitions. No other animation or styling library is installed.
 - Accessible semantic UI, search metadata, performance monitoring and
   privacy-conscious analytics. Authentication can be introduced with a
   future private administration area.
@@ -73,20 +69,19 @@ Do not add dependencies or services until their purpose is agreed.
 ## Design direction
 
 Premium, minimal and editorial rather than a generic shop or SaaS template.
-The dark theme uses pure black; light mode uses warm ivory. A visitor's saved
-preference takes priority, otherwise the system preference is used, with dark
-as the no-JavaScript default. The toggle is available on every current page.
-The selected logo's pink, yellow and blue distinguish the divisions: pink for
-PRINTS, yellow for STUDIOS and blue for DESIGNS.
+The site is dark only, with pure-black page backgrounds. The selected logo's
+pink, yellow and blue distinguish the divisions: pink for PRINTS, yellow for
+STUDIOS and blue for DESIGNS.
 
-The homepage has no conventional header or footer: it presents the supplied
-logo and tagline, a theme toggle and three large Gallery-style division
-links. Colour reveals respond to hover, keyboard focus and touch. Small
-pointer-reactive sparkles run only while needed and stop in hidden tabs or
-when reduced motion is requested. Links navigate immediately without an
-artificial delay. Division pages use the approved white logo study,
-large reversed-colour type and abstract CSS artwork. The abstract visuals
-are placeholders for the owner's future artwork, not portfolio projects.
+The homepage has no logo, header or footer: it presents three large
+Gallery-style division links. Colour reveals respond to hover, keyboard focus
+and touch. Pointer-reactive sparkles run only while needed and stop in hidden
+tabs or when reduced motion is requested. Links navigate immediately without
+an artificial delay. PRINTS has a collection-led shop layout, STUDIOS a
+photographic contact sheet, and DESIGNS a typographic portfolio. Their
+placeholder visuals are labelled; they are not actual artwork, photographs,
+client work or products. No prices or purchase/enquiry functionality are
+invented.
 
 The [transparent colour logo](./public/brand/the-archiv-co-transparent.png)
 and [white logo](./public/brand/the-archiv-co-white.png) are available.
@@ -117,9 +112,9 @@ abuse prevention for all enquiry forms.
 Consider accessibility, security and testing throughout development, not only
 at the final review.
 
-Use focused commits at meaningful milestones. Defer customer accounts,
-automated checkout and the photography division until requirements justify
-them. Curated collections, project stories and behind-the-scenes articles
+Use focused commits at meaningful milestones. Defer customer accounts and
+automated checkout until requirements justify them. Curated collections,
+project stories and behind-the-scenes articles
 are promising early additions; testimonials require permission.
 
 ## Decisions awaiting approval
