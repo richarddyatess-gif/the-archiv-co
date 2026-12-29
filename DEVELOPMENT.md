@@ -77,9 +77,11 @@ yellow and blue distinguish the divisions: pink for PRINTS, yellow for
 STUDIOS and blue for DESIGNS.
 
 The homepage shows only three division buttons on a pure-black background,
-with a pointer- and touch-reactive sparkle effect. It has no header or footer.
-The effect is disabled when reduced motion is requested. The supplied logo is
-the chosen primary logo and appears on division pages; a
+with an animated star and bubble field, pointer- and touch-reactive sparkles
+and ripples, and a short division-coloured transition. It has no header or footer.
+Background motion and the navigation transition are disabled when reduced
+motion is requested; the background also pauses in hidden tabs. The supplied
+logo is the chosen primary logo and appears on division pages; a
 [transparent version](./public/brand/the-archiv-co-transparent.png) is
 available. A standalone monogram remains open for discussion. Division
 navigation and interactions must work with touch and keyboard as well as
