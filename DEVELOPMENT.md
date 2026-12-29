@@ -2,7 +2,7 @@
 
 ## Status
 
-Planning only. The overall architectural direction was approved on
+The overall architectural direction was approved on
 29 December 2026: one application and domain, a shared parent identity with
 distinct divisions, initial repository-managed content, and manual enquiries
 and payment links without integrated checkout. Detailed design, provider and
@@ -59,9 +59,10 @@ names include Turquoise Time Capsule, Cobbled Colours and Golden Horizon.
   or private uploads require it.
 - A transactional email provider for enquiries. Design delivery failures,
   spam controls and secure upload handling before forms go live.
-- The initial design uses plain CSS and shared design tokens to avoid an
-  additional styling dependency. Tailwind or CSS modules can be reconsidered
-  as the application grows.
+- The design uses plain CSS and shared design tokens to avoid an additional
+  styling dependency. CSS and SVG are the first choice for motion; consider
+  Motion only when coordinated animation justifies the dependency. Tailwind
+  or CSS modules can be reconsidered as the application grows.
 - Accessible semantic UI, search metadata, performance monitoring and
   privacy-conscious analytics. Authentication can be introduced with a
   future private administration area.
@@ -72,21 +73,25 @@ Do not add dependencies or services until their purpose is agreed.
 ## Design direction
 
 Premium, minimal and editorial rather than a generic shop or SaaS template.
-The site uses a pure-black background throughout. The selected logo's pink,
-yellow and blue distinguish the divisions: pink for PRINTS, yellow for
-STUDIOS and blue for DESIGNS.
+The dark theme uses pure black; light mode uses warm ivory. A visitor's saved
+preference takes priority, otherwise the system preference is used, with dark
+as the no-JavaScript default. The toggle is available on every current page.
+The selected logo's pink, yellow and blue distinguish the divisions: pink for
+PRINTS, yellow for STUDIOS and blue for DESIGNS.
 
-The homepage shows only three division buttons on a pure-black background,
-with an animated star and bubble field, pointer- and touch-reactive sparkles
-and ripples, and a short division-coloured transition. It has no header or footer.
-Background motion and the navigation transition are disabled when reduced
-motion is requested; the background also pauses in hidden tabs. The supplied
-logo is the chosen primary logo and appears on division pages; a
-[transparent version](./public/brand/the-archiv-co-transparent.png) is
-available. A standalone monogram remains open for discussion. Division
-navigation and interactions must work with touch and keyboard as well as
-hover. The earlier light theme and theme toggle were removed at the user's
-request for dark mode throughout.
+The homepage has no conventional header or footer: it presents the supplied
+logo and tagline, a theme toggle and three large Gallery-style division
+links. Colour reveals respond to hover, keyboard focus and touch. Small
+pointer-reactive sparkles run only while needed and stop in hidden tabs or
+when reduced motion is requested. Links navigate immediately without an
+artificial delay. Division pages use the approved white logo study,
+large reversed-colour type and abstract CSS artwork. The abstract visuals
+are placeholders for the owner's future artwork, not portfolio projects.
+
+The [transparent colour logo](./public/brand/the-archiv-co-transparent.png)
+and [white logo](./public/brand/the-archiv-co-white.png) are available.
+A standalone monogram remains open for discussion. Division navigation and
+interactions must work with touch and keyboard as well as hover.
 
 ## Enquiries and privacy
 
@@ -119,7 +124,7 @@ are promising early additions; testimonials require permission.
 
 ## Decisions awaiting approval
 
-- Detailed technology, styling and content-management choices.
+- Detailed content-management choices.
 - Standalone monogram, typography and exact accent shades.
 - Initial content, launch scope and final URL structure.
 - Accessibility targets and further design refinement.

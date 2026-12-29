@@ -6,22 +6,27 @@ export function DivisionPage({ division }: { division: Division }) {
   return (
     <>
       <a className="skip-link" href="#main">Skip to content</a>
-      <SiteHeader />
+      <SiteHeader activeDivision={division.id} />
       <main id="main" className={`division-page division-${division.id}`}>
-        <div className="division-intro">
-          <div className="division-topline">
-            <Link href="/" className="back-link">
-              <span aria-hidden="true">&larr;</span> All divisions
-            </Link>
-            <span>{division.number} / 03</span>
+        <section className="division-hero">
+          <div className="division-art" aria-hidden="true">
+            <span /><span /><span />
           </div>
-          <p className="eyebrow">{division.category}</p>
-          <h1>{division.name}</h1>
-          <div className="division-intro-bottom">
-            <p>{division.introduction}</p>
-            <span className="division-mark" aria-hidden="true" />
+          <div className="division-hero-copy">
+            <p className="division-label">THE ARCHIV CO. / {division.category}</p>
+            <h1>
+              {division.name}
+              <span className="division-title-reversed" aria-hidden="true">{division.name}</span>
+            </h1>
           </div>
-        </div>
+        </section>
+        <section className="division-description">
+          <p className="eyebrow">THE CREATIVE WORLD / {division.number}</p>
+          <div>
+            <p className="division-description-text">{division.introduction}</p>
+            <p className="division-placeholder">Abstract visual placeholder. Original work coming soon.</p>
+          </div>
+        </section>
         <section className="division-next">
           <p className="eyebrow">A PART OF THE ARCHIV CO.</p>
           <div>
