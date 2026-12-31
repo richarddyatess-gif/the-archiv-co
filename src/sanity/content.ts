@@ -46,6 +46,20 @@ const projectSchema = projectSummarySchema.extend({
 export type PortfolioImage = z.infer<typeof imageSchema>;
 export type DesignProjectSummary = z.infer<typeof projectSummarySchema>;
 
+const galleryArtworkSchema = artworkSchema.extend({
+  collectionId: z.string(),
+  category: z.enum(["", "original", "print"]),
+  dimensions: z.string(),
+  medium: z.string(),
+  shipping: z.string(),
+  images: z.array(imageSchema.extend({ _key: z.string() })),
+  featured: z.boolean(),
+  sold: z.boolean(),
+  createdAt: z.string(),
+});
+export type GalleryArtwork = z.infer<typeof galleryArtworkSchema>;
+export type GalleryCollection = z.infer<typeof collectionSchema>;
+
 const imageProjection = `{alt, "url": asset->url}`;
 const projectSummaryProjection = `{
   _id, title, "slug": slug.current, "image": image${imageProjection},
@@ -91,6 +105,24 @@ export function getPrints() {
       "collection": coalesce(collection->title, "")
     }
   }`, z.object({ collections: z.array(collectionSchema), artwork: z.array(artworkSchema) }));
+}
+
+export function getGalleryArtwork() {
+  return querySanity(`*[_type == "printArtwork"] | order(order asc, _createdAt desc) {
+    _id, title, "image": image${imageProjection}, "description": coalesce(description, ""),
+    "price": coalesce(price, ""), "options": coalesce(options, ""),
+    "collection": coalesce(collection->title, ""), "collectionId": coalesce(collection->_id, ""),
+    "category": coalesce(category, ""),
+    "dimensions": coalesce(dimensions, ""), "medium": coalesce(medium, ""),
+    "shipping": coalesce(shipping, ""), "images": coalesce(images[]{_key, alt, "url": asset->url}, []),
+    "featured": coalesce(featured, false), "sold": coalesce(sold, false), "createdAt": _createdAt
+  }`, z.array(galleryArtworkSchema));
+}
+
+export function getGalleryCollections() {
+  return querySanity(`*[_type == "printCollection"] | order(order asc, _createdAt desc) {
+    _id, title, "description": coalesce(description, ""), "image": image${imageProjection}
+  }`, z.array(collectionSchema));
 }
 
 export function getPhotographs() {

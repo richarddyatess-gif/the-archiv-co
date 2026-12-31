@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "./gallery.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "THE ARCHIV CO. | An Independent Creative Company",
+    default: "THE ARCHIV CO. | Contemporary Art",
     template: "%s | THE ARCHIV CO.",
   },
   description:
-    "An independent creative company bringing together art prints, photography and considered design.",
+    "An independent archive of contemporary visual art.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

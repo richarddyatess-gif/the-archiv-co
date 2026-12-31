@@ -1,0 +1,25 @@
+import Link from "next/link";
+import { PortfolioImage } from "@/components/portfolio-image";
+import type { GalleryArtwork } from "@/sanity/content";
+
+export function ArtworkGrid({ artworks, empty }: { artworks: GalleryArtwork[]; empty: string }) {
+  if (!artworks.length) return <p className="gallery-empty">{empty}</p>;
+  return (
+    <div className="artwork-grid">
+      {artworks.map((artwork) => (
+        <article className="artwork-card" key={artwork._id}>
+          <Link href={`/artwork/${encodeURIComponent(artwork._id)}`}>
+            <div className="artwork-image">
+              <PortfolioImage image={artwork.image} sizes="(max-width: 700px) 90vw, 33vw" />
+              {artwork.sold && <span className="artwork-sold">SOLD</span>}
+            </div>
+            <div className="artwork-caption">
+              <div><h3>{artwork.title}</h3><p>{artwork.collection || (artwork.category === "original" ? "Original artwork" : artwork.category === "print" ? "Print" : "Artwork")}</p></div>
+              {!artwork.sold && artwork.price && <span>{artwork.price}</span>}
+            </div>
+          </Link>
+        </article>
+      ))}
+    </div>
+  );
+}

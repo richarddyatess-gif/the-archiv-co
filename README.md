@@ -1,16 +1,11 @@
 # THE ARCHIV CO.
 
-**AN INDEPENDENT CREATIVE COMPANY.**
-
-THE ARCHIV CO. brings together three creative divisions: PRINTS, STUDIOS and
-DESIGNS. This repository will become the company's website and creative
-platform.
+An independent archive of contemporary visual art.
 
 ## Project status
 
-The first website foundation is in place: a homepage and introductory
-PRINTS, STUDIOS and DESIGNS pages, plus a Sanity-powered content studio for
-portfolio work. Enquiries and online checkout are not yet built.
+The gallery redesign uses published artwork from Sanity. Online purchasing,
+customer accounts and the referral programme are not yet available.
 
 See [DEVELOPMENT.md](./DEVELOPMENT.md) for the proposed architecture, roadmap
 and decisions to make before implementation.
@@ -30,9 +25,9 @@ with `node --experimental-strip-types --test tests/content.test.mjs`.
 
 To connect the content studio, follow the Sanity setup in
 [DEVELOPMENT.md](./DEVELOPMENT.md#content-studio). Without configuration, the
-public pages show their initial placeholder content.
+public gallery shows empty states.
 
 ## Deployment
 
-The Next.js application is ready to be connected to Vercel. A production
-domain, content and launch configuration are still to be agreed.
+The existing site is hosted on Vercel. The gallery redesign is not deployed
+until its changes are published.

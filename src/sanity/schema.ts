@@ -38,7 +38,7 @@ const printCollection = defineType({
 
 const printArtwork = defineType({
   name: "printArtwork",
-  title: "Print artwork",
+  title: "Artwork",
   type: "document",
   fields: [
     defineField({ name: "title", title: "Artwork title", type: "string", validation: (rule) => rule.required() }),
@@ -47,6 +47,25 @@ const printArtwork = defineType({
     defineField({ name: "description", title: "Description", type: "text", rows: 4 }),
     defineField({ name: "price", title: "Price or price guidance", type: "string", description: "For example, £45 or From £45." }),
     defineField({ name: "options", title: "Edition and framing options", type: "text", rows: 3 }),
+    defineField({
+      name: "category",
+      title: "Artwork category",
+      type: "string",
+      options: { list: [{ title: "Original artwork", value: "original" }, { title: "Print", value: "print" }] },
+      description: "Choose a category to include this work in the Originals or Prints page.",
+    }),
+    defineField({ name: "dimensions", title: "Dimensions", type: "string" }),
+    defineField({ name: "medium", title: "Medium and materials", type: "string" }),
+    defineField({ name: "shipping", title: "Shipping information", type: "text", rows: 3 }),
+    defineField({ name: "images", title: "Additional images", type: "array", of: [defineArrayMember({ type: "portfolioImage" })] }),
+    defineField({ name: "featured", title: "Feature on the homepage", type: "boolean", initialValue: false }),
+    defineField({
+      name: "sold",
+      title: "Sold and archived",
+      type: "boolean",
+      initialValue: false,
+      description: "Mark previously sold work for the public archive. Online inventory is not yet connected.",
+    }),
     orderField,
   ],
 });

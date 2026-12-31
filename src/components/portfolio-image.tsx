@@ -12,6 +12,6 @@ function sanityLoader({ src, width, quality }: ImageLoaderProps) {
   return url.href;
 }
 
-export function PortfolioImage({ image, sizes }: { image: ImageData; sizes: string }) {
-  return <Image loader={sanityLoader} src={image.url} alt={image.alt} fill sizes={sizes} />;
+export function PortfolioImage({ image, sizes, preload = false }: { image: ImageData; sizes: string; preload?: boolean }) {
+  return <Image loader={sanityLoader} src={image.url} alt={image.alt} fill sizes={sizes} preload={preload} />;
 }
