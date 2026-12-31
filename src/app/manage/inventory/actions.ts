@@ -3,7 +3,7 @@
 import { notFound, redirect } from "next/navigation";
 import { z } from "zod";
 import { requireBusinessAdministrator } from "@/lib/auth/admin";
-import { parsePounds } from "@/lib/inventory/amount";
+import { parsePounds } from "@/lib/money";
 import { inventoryManagementEnabled } from "@/lib/inventory/config";
 import { getGalleryArtwork } from "@/sanity/content";
 

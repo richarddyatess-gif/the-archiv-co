@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { z } from "zod";
 import { GalleryShell } from "@/components/gallery-shell";
 import { requireBusinessAdministrator } from "@/lib/auth/admin";
-import { formatPounds } from "@/lib/inventory/amount";
+import { formatPounds } from "@/lib/money";
 import { inventoryManagementEnabled } from "@/lib/inventory/config";
 import { getGalleryArtwork } from "@/sanity/content";
 import { saveInventory } from "./actions";

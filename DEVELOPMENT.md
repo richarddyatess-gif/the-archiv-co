@@ -226,7 +226,7 @@ commissions and payouts are not yet implemented.
 ### Inventory preparation
 
 The owner chose configurable print quantities, one-of-one originals, guest and
-account checkout, and UK-only sales initially. The protected inventory page
+account checkout, and shipping options for the UK and worldwide. The protected inventory page
 prepares GBP prices in integer pence and quantities for published Sanity
 artwork; original quantity cannot exceed one. It does not enable purchasing,
 update public prices or sold labels, reserve stock, or record sales.
@@ -244,6 +244,23 @@ must be coordinated with transactions and reservations, and sold originals
 must not be restocked for another sale. Implement verified payments, safe
 expiry and reconciliation, order and refund lifecycle, shipping, tax and
 public availability before treating this preparation as a commerce system.
+
+### Shipping preparation
+
+The owner wants configurable flat shipping options charged once per order,
+including UK and international delivery. The protected shipping settings page
+prepares named GBP rates and can disable them; they are not yet used by
+checkout. Apply `supabase/migrations/20261231220000_shipping_rates.sql` to a
+test project before setting `SHIPPING_MANAGEMENT_ENABLED=true` for a test
+deployment. The interface flag is not an authorization boundary. Do not
+enable this in production before the order and shipping lifecycle is ready.
+
+International destinations, taxes, duties, exclusions, carrier restrictions
+and order-specific delivery eligibility still require design before sales.
+The owner would also like customers to track orders in the Shop app. Shopify's
+[tracking guidance](https://help.shop.app/en/shop/delivery-tracking/track-orders)
+describes optional tracking-email or manual-number methods for non-Shopify
+stores; automatic account linking has not been implemented or verified.
 
 The production dependency audit currently reports high-severity transitive
 advisories in the existing Sanity/CLI dependency tree. Investigate and
