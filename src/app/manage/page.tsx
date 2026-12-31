@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { z } from "zod";
+import Link from "next/link";
 import { GalleryShell } from "@/components/gallery-shell";
 import { requireBusinessAdministrator } from "@/lib/auth/admin";
 import { getInvitationEmailConfig, invitationsEnabled } from "@/lib/affiliate/config";
 import { formatInvitationExpiry } from "@/lib/affiliate/email";
+import { inventoryManagementEnabled } from "@/lib/inventory/config";
 import { inviteAffiliate, revokeInvitation } from "./actions";
 
 export const metadata: Metadata = { title: "Business administration", robots: { index: false, follow: false } };
@@ -41,6 +43,7 @@ export default async function BusinessAdminPage({ searchParams }: { searchParams
     <h1>Affiliate <em>invitations.</em></h1>
     <p>Invite a partner by email. Invitations expire seven days after they are created.</p>
     <p>Referral codes, sales tracking and commission management are not available yet.</p>
+    {inventoryManagementEnabled() && <p><Link className="account-text-link" href="/manage/inventory">Manage artwork inventory</Link></p>}
     {message && <p className="account-notice" role="status">{message}</p>}
     {enabled && delivery ? <div className="account-forms"><form action={inviteAffiliate}>
       <label>Partner email <input name="email" type="email" autoComplete="email" required maxLength={254} /></label>

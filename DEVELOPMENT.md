@@ -12,9 +12,8 @@ The approved technical direction is to retain Next.js, Vercel and Sanity for
 public editorial content and images, add Supabase PostgreSQL and authentication
 for private business data, and use Stripe-hosted checkout. A local authentication
 foundation has been connected to a test Supabase project. Signup, email
-confirmation, sign-in, sign-out and password reset have been checked, but the
-complete authentication journey has not been verified end-to-end. The owner
-has a Stripe account; no commerce, referral or Stripe integration is
+confirmation, sign-in, sign-out and password reset have been checked. The owner
+has a Stripe account; purchasing, referrals and Stripe integration are not
 implemented.
 Do not put customer, order or commission information in the public Sanity
 dataset. Preserve existing content until its migration or retirement has
@@ -53,7 +52,7 @@ been agreed.
    invitations directly by email, and unused invitations expire after seven
    days. Each partner uses the same login for customer and affiliate
    experiences. Customer registration alone must not grant affiliate access.
-   The invitation implementation is disabled and awaiting integration tests;
+   The invitation implementation has been tested on a protected preview;
    the affiliate dashboard and commission tracking are not implemented.
    Confirm how paid commission reversals are handled and other exceptional
    cases before implementation.
@@ -83,9 +82,9 @@ until its end-to-end behavior is verified.
 
 The Sanity Studio remains an authenticated editor for public content, not a
 commerce administration system. An initial access-controlled `/manage` page
-and administrator database migration are in development; invitations,
-customer data access, inventory and commission management still need
-implementation.
+and administrator database migration are in development; customer data access,
+purchasing and commission management still need implementation. Inventory
+preparation has been built locally and is not yet connected to sales.
 
 The migration `supabase/migrations/20261231193000_business_administrators.sql`
 must be applied by a database administrator before business administration can
@@ -122,8 +121,8 @@ redirects to the collection. When Supabase is not configured, the account
 page says accounts and referrals are not available. There is no checkout or
 newsletter signup.
 The gallery currently fetches all artwork and categories, so pagination and
-navigation scaling are needed as they grow. The redesign has not yet been
-deployed.
+navigation scaling are needed as they grow. The redesign is available on a
+protected preview, but has not been deployed to production.
 
 ### Motion direction
 
@@ -186,7 +185,10 @@ The invitation interface is disabled by default. The migration was applied
 manually to the test Supabase project; anonymous RPC denial and the
 administrator's invitation page were checked there. Database authorization
 was also tested against isolated PostgreSQL, and email delivery was mocked.
-The real email and acceptance journey is not yet verified. Database functions
+On the protected Vercel preview, the administrator sent a test invitation,
+delivery was confirmed, the wrong account was denied, the recipient accepted
+and retried, a non-administrator received a 404, and the admin saw ACCEPTED.
+Live-provider expiry and revocation tests remain outstanding. Database functions
 remain available to authorised users if the migration has been applied; the
 interface flag is not an authorization boundary. Before enabling the
 interface in a test deployment:
@@ -220,6 +222,28 @@ not email delivery. Delivery webhooks, invitation-specific rate limits, a
 complete administrator audit trail and data-retention policies still need
 implementation and review before production. Referral codes, attribution,
 commissions and payouts are not yet implemented.
+
+### Inventory preparation
+
+The owner chose configurable print quantities, one-of-one originals, guest and
+account checkout, and UK-only sales initially. The protected inventory page
+prepares GBP prices in integer pence and quantities for published Sanity
+artwork; original quantity cannot exceed one. It does not enable purchasing,
+update public prices or sold labels, reserve stock, or record sales.
+
+The inventory migration has not been applied to the test Supabase project.
+Review and apply `supabase/migrations/20261231210000_artwork_inventory.sql` to
+the test project before setting `INVENTORY_MANAGEMENT_ENABLED=true` for a test
+deployment. The flag only hides the web interface; database functions enforce
+administrator access independently. Avoid enabling the feature in production.
+Updates use revisions to reject stale edits. Sanity remains the source of
+artwork identity and editorial content, not purchase authorization.
+
+Before any checkout goes live, inventory edits and artwork category changes
+must be coordinated with transactions and reservations, and sold originals
+must not be restocked for another sale. Implement verified payments, safe
+expiry and reconciliation, order and refund lifecycle, shipping, tax and
+public availability before treating this preparation as a commerce system.
 
 The production dependency audit currently reports high-severity transitive
 advisories in the existing Sanity/CLI dependency tree. Investigate and

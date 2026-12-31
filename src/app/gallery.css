@@ -105,6 +105,13 @@ img.gallery-wordmark { width: clamp(10rem, 16vw, 13rem); }
 .affiliate-invitations li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 0; border-top: 1px solid #d5d2c9; }
 .affiliate-invitations li strong { overflow-wrap: anywhere; }
 .affiliate-invitations li p { margin-top: .5rem; color: #52514b; font-size: .7rem; }
+.inventory-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 2rem; max-width: 65rem; margin-top: 3rem; }
+.inventory-list form { display: flex; flex-direction: column; align-items: flex-start; gap: 1rem; padding: 1.5rem; border: 1px solid #d5d2c9; }
+.inventory-list h2 { font-size: 1.25rem; font-weight: 500; overflow-wrap: anywhere; }
+.inventory-list form > p { color: #52514b; font-size: .8rem; }
+.inventory-list label { display: grid; gap: .5rem; width: 100%; font-size: .8rem; font-weight: 700; }
+.inventory-list input:not([type="hidden"]) { width: 100%; padding: .85rem; border: 1px solid #a6a399; border-radius: 0; background: #fff; color: #1b1b19; font: inherit; }
+.inventory-list input:focus-visible { outline: 2px solid #1b1b19; outline-offset: 3px; }
 @media (prefers-reduced-motion: no-preference) {
   .gallery-hero-copy { animation: gallery-arrive .7s cubic-bezier(.2,.8,.2,1) both; }
   .gallery-hero-art { animation: gallery-arrive .9s cubic-bezier(.2,.8,.2,1) both; }
