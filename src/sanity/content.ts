@@ -95,7 +95,9 @@ async function querySanity<T>(query: string, schema: z.ZodType<T>, params?: Reco
     url.searchParams.set(`$${name}`, JSON.stringify(value));
   }
   const response = await fetch(url, { next: { revalidate: 60 } });
-  if (!response.ok) throw new Error(`Sanity content request failed (${response.status}).`);
+  if (!response.ok) {
+    throw new Error(`Sanity content request failed (${response.status}). Project: ${projectId}; dataset: ${dataset}.`);
+  }
   const body: unknown = await response.json();
   return z.object({ result: schema }).parse(body).result;
 }

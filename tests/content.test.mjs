@@ -50,7 +50,7 @@ test("queries published content and passes project slugs as parameters", async (
 
 test("failed requests and images from other hosts are rejected", async () => {
   globalThis.fetch = async () => new Response("", { status: 503 });
-  await assert.rejects(getPhotographs(), /failed \(503\)/);
+  await assert.rejects(getPhotographs(), /failed \(503\).*Project: demo; dataset: production/);
   globalThis.fetch = async () => new Response(JSON.stringify({
     result: [{ _id: "a", title: "Photo", image: { alt: "Bad", url: "https://example.com/image.jpg" }, caption: "" }],
   }), { status: 200 });
