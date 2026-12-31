@@ -8,8 +8,9 @@
 .gallery-skip { position: fixed; z-index: 20; top: .75rem; left: .75rem; padding: .8rem 1rem; background: #1b1b19; color: #fff; transform: translateY(-200%); }
 .gallery-skip:focus { transform: translateY(0); }
 .gallery-header { display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding: 1.5rem clamp(1.25rem, 4vw, 4.5rem); border-bottom: 1px solid #d5d2c9; }
-.gallery-wordmark { flex-shrink: 0; font-size: 1.25rem; font-weight: 900; letter-spacing: -.08em; line-height: 1; }
-.gallery-wordmark span { color: #ad4e37; }
+.gallery-wordmark { display: block; flex-shrink: 0; width: clamp(10rem, 16vw, 13rem); }
+.gallery-wordmark img, img.gallery-wordmark { display: block; width: 100%; height: auto; }
+img.gallery-wordmark { width: clamp(10rem, 16vw, 13rem); }
 .gallery-nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .75rem clamp(1rem, 1.8vw, 2rem); }
 .gallery-nav a { max-width: 100%; overflow-wrap: anywhere; font-size: .73rem; font-weight: 600; transition: color .2s ease; }
 .gallery-nav a:hover { color: #a64b34; }
@@ -81,8 +82,29 @@
 .gallery-footer > div:first-child > p:last-child { max-width: 16rem; margin-top: 1.5rem; color: #c5c2b9; font-size: .8rem; line-height: 1.6; }
 .gallery-footer > div:nth-child(2) { display: flex; flex-direction: column; align-items: start; gap: .7rem; font-size: .8rem; }
 .gallery-footer > div:nth-child(2) p, .gallery-footer > p { color: #c5c2b9; font-size: .62rem; line-height: 1.8; letter-spacing: .1em; }
-.gallery-footer .gallery-wordmark span { color: #eea793; }
+.gallery-footer .gallery-wordmark { filter: invert(1); }
 .gallery-footer a:focus-visible { outline-color: #f5f3ed; }
+.gallery-account { min-height: 65svh; }
+.gallery-account h1 { margin: 2rem 0; font-size: clamp(3rem, 7vw, 7rem); font-weight: 500; line-height: 1; letter-spacing: -.07em; overflow-wrap: anywhere; }
+.gallery-account > p:not(.gallery-eyebrow) { max-width: 40rem; margin-bottom: 1rem; line-height: 1.6; }
+.account-notice { padding: 1rem; border-left: 3px solid #ad4e37; background: #e8e4da; }
+.account-forms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2rem, 6vw, 6rem); max-width: 65rem; margin-top: 3rem; }
+.account-forms form { display: flex; flex-direction: column; align-items: flex-start; gap: 1rem; }
+.account-forms h2 { margin-bottom: 1rem; font-size: 1.5rem; font-weight: 500; }
+.account-forms label { display: grid; gap: .5rem; width: 100%; font-size: .8rem; font-weight: 700; }
+.account-forms input { width: 100%; padding: .85rem; border: 1px solid #a6a399; border-radius: 0; background: #fff; color: #1b1b19; font: inherit; }
+.account-forms input:focus-visible, .account-button:focus-visible { outline: 2px solid #1b1b19; outline-offset: 3px; }
+.account-forms form p { color: #52514b; font-size: .8rem; line-height: 1.5; }
+.account-button { margin-top: .5rem; padding: 1rem 1.5rem; border: 1px solid #1b1b19; border-radius: 0; background: #1b1b19; color: #fff; font: inherit; font-size: .7rem; font-weight: 700; letter-spacing: .08em; cursor: pointer; }
+.account-button:hover { background: #45443d; }
+.account-text-link { border-bottom: 1px solid currentColor; font-size: .8rem; }
+.affiliate-invitations { max-width: 65rem; margin-top: 4rem; }
+.affiliate-invitations h2 { font-size: 1.5rem; font-weight: 500; }
+.affiliate-invitations > p { margin: 1rem 0; color: #52514b; font-size: .8rem; line-height: 1.6; }
+.affiliate-invitations ul { padding: 0; list-style: none; }
+.affiliate-invitations li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 0; border-top: 1px solid #d5d2c9; }
+.affiliate-invitations li strong { overflow-wrap: anywhere; }
+.affiliate-invitations li p { margin-top: .5rem; color: #52514b; font-size: .7rem; }
 @media (prefers-reduced-motion: no-preference) {
   .gallery-hero-copy { animation: gallery-arrive .7s cubic-bezier(.2,.8,.2,1) both; }
   .gallery-hero-art { animation: gallery-arrive .9s cubic-bezier(.2,.8,.2,1) both; }
@@ -111,6 +133,7 @@
   .artwork-detail-copy { position: static; }
   .gallery-footer { grid-template-columns: 1fr 1fr; }
   .gallery-footer > div:first-child { grid-column: 1 / -1; }
+  .account-forms { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
   .gallery-site *, .gallery-site *::before, .gallery-site *::after { animation: none !important; transition: none !important; }

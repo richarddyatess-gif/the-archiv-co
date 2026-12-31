@@ -10,9 +10,12 @@ describes the **currently deployed implementation**, not the new design.
 
 The approved technical direction is to retain Next.js, Vercel and Sanity for
 public editorial content and images, add Supabase PostgreSQL and authentication
-for private business data, and use Stripe-hosted checkout. These services
-have not yet been connected or implemented. The owner has created a Supabase
-project and has a Stripe account, but neither integration has been verified.
+for private business data, and use Stripe-hosted checkout. A local authentication
+foundation has been connected to a test Supabase project. Signup, email
+confirmation, sign-in, sign-out and password reset have been checked, but the
+complete authentication journey has not been verified end-to-end. The owner
+has a Stripe account; no commerce, referral or Stripe integration is
+implemented.
 Do not put customer, order or commission information in the public Sanity
 dataset. Preserve existing content until its migration or retirement has
 been agreed.
@@ -46,6 +49,12 @@ been agreed.
    disclosures before launch. The owner wants individual accounts for people
    or businesses and administrator-controlled dashboard colour, profile
    image and welcome message; these features are not implemented yet.
+   Affiliate access is invitation-only: an authorised administrator sends
+   invitations directly by email, and unused invitations expire after seven
+   days. Each partner uses the same login for customer and affiliate
+   experiences. Customer registration alone must not grant affiliate access.
+   The invitation implementation is disabled and awaiting integration tests;
+   the affiliate dashboard and commission tracking are not implemented.
    Confirm how paid commission reversals are handled and other exceptional
    cases before implementation.
 4. Test customer and administrator journeys, including authorization,
@@ -73,8 +82,22 @@ testing. No financial or referral feature should be presented as complete
 until its end-to-end behavior is verified.
 
 The Sanity Studio remains an authenticated editor for public content, not a
-commerce administration system. Secure business administration, customer
-data access, inventory and commission management still need implementation.
+commerce administration system. An initial access-controlled `/manage` page
+and administrator database migration are in development; invitations,
+customer data access, inventory and commission management still need
+implementation.
+
+The migration `supabase/migrations/20261231193000_business_administrators.sql`
+must be applied by a database administrator before business administration can
+be accessed. It grants authenticated users read access only to their own
+administrator record; application users cannot grant or revoke access.
+Bootstrap a separately registered administrator account through a trusted
+database administrator, not through user-editable metadata. The migration and
+an initial admin grant were applied manually in the test project; administrator
+access and customer denial were verified there. Manual SQL Editor execution
+does not record migration history, which must be reconciled before using a
+migration CLI. Do not apply the migration or grant production access without
+review and authorization.
 
 ### Gallery redesign in progress
 
@@ -95,8 +118,9 @@ within about a minute.
 The local routes are `/`, `/shop`, `/originals`, `/prints`, `/about`,
 `/account`, `/categories/[id]`, `/collections/[id]` and `/artwork/[id]`;
 previous Studios and Designs URLs temporarily redirect home and `/archive`
-redirects to the collection. The account page explicitly states that accounts
-and referrals are not available. There is no checkout or newsletter signup.
+redirects to the collection. When Supabase is not configured, the account
+page says accounts and referrals are not available. There is no checkout or
+newsletter signup.
 The gallery currently fetches all artwork and categories, so pagination and
 navigation scaling are needed as they grow. The redesign has not yet been
 deployed.
@@ -114,6 +138,93 @@ it is not unrestricted MIT. No React Bits source has been copied into this
 gallery. [GSAP](https://gsap.com/community/standard-license/) also permits
 ordinary commercial website use under its separate licence, but is not
 currently needed or installed.
+
+### Customer authentication setup
+
+The local account foundation uses Supabase email/password authentication,
+verification links, password recovery and server-verified sessions. It is
+disabled unless the following server environment variables are set:
+
+```
+SUPABASE_URL=https://your-project.supabase.co
+SUPABASE_PUBLISHABLE_KEY=sb_publishable_your_key
+SITE_URL=http://localhost:3000
+```
+
+Only a Supabase **publishable** key is accepted. Never put a secret or
+service-role key in the application configuration. Set `SITE_URL` to the
+exact site origin for each deployment; do not derive it from request headers.
+In development, that configured origin is also trusted for Server Actions
+behind a preview tunnel. If a browser uses a forwarded local address, set
+`DEV_SERVER_ACTION_ORIGINS` to its exact host and port, for example
+`localhost:3187`. Only explicit localhost or 127.0.0.1 hosts are accepted.
+Production does not add a proxy-origin exception.
+Add the corresponding exact `SITE_URL/auth/confirm` URL to the Supabase Auth
+redirect allowlist. Enable email confirmation in Supabase Auth. Configure the
+confirmation email to link to
+`{{ .RedirectTo }}?token_hash={{ .TokenHash }}&type=email` and the password
+recovery email to link to
+`{{ .RedirectTo }}?token_hash={{ .TokenHash }}&type=recovery`.
+Branded test-project email templates are in `supabase/email-templates/` and
+were applied manually to the test project. The branded reset email and reset
+flow have been checked. The templates are not automatically deployed to
+Supabase. Their public logo URL points to the test project and must be
+replaced with a durable public asset before a production project is
+configured.
+
+The complete authentication and cross-user isolation flows must be tested
+before launch. Supabase's default email service is restricted to authorised
+team addresses and is not suitable for production; configure an approved SMTP
+provider and verified sender domain before accepting public registrations.
+Customer orders, referral codes, dashboards and commission records are not
+implemented. Do not collect customer or affiliate financial details in this
+foundation.
+
+### Affiliate invitation setup
+
+The invitation interface is disabled by default. The migration was applied
+manually to the test Supabase project; anonymous RPC denial and the
+administrator's invitation page were checked there. Database authorization
+was also tested against isolated PostgreSQL, and email delivery was mocked.
+The real email and acceptance journey is not yet verified. Database functions
+remain available to authorised users if the migration has been applied; the
+interface flag is not an authorization boundary. Before enabling the
+interface in a test deployment:
+
+1. Apply `supabase/migrations/20261231200000_affiliate_invitations.sql` to the
+   intended test project using an authorised database administrator. Reconcile
+   SQL Editor changes with migration history before adopting a migration CLI.
+2. Provide `RESEND_API_KEY` as a server-only, sending-access key restricted to
+   the verified sending domain, and set `AFFILIATE_SENDER_EMAIL` to a sender on
+   that domain. Use the deployment provider's protected environment settings;
+   do not put real API keys into source control, chat, or a shared development
+   workspace.
+3. Ensure `SITE_URL` is the exact publicly reachable test origin and the public
+   `brand-assets/archiv-logo.png` object exists in that Supabase project.
+   Private preview links require access to the preview and are unsuitable for
+   real partners.
+4. Set `AFFILIATE_INVITATIONS_ENABLED=true` only after the migration and email
+   settings are ready. Verify the entire flow using test accounts before
+   inviting actual partners.
+
+Only a database-authorised administrator can create, list or revoke
+invitations. An invitation can be accepted only by a signed-in user whose
+confirmed email matches the recipient. If a recipient needs to register or
+sign in, they must reopen the email link to accept it. The admin screen shows
+the latest 100 invitations, and can revoke pending ones; suspension of accepted
+partners is not yet implemented. Repeating an invitation for the same address
+reuses the current unexpired invitation. Resend's idempotency window is 24
+hours; a later retry can send another copy of the same invitation. Provider
+acceptance is not proof of delivery, and the pending status records acceptance,
+not email delivery. Delivery webhooks, invitation-specific rate limits, a
+complete administrator audit trail and data-retention policies still need
+implementation and review before production. Referral codes, attribution,
+commissions and payouts are not yet implemented.
+
+The production dependency audit currently reports high-severity transitive
+advisories in the existing Sanity/CLI dependency tree. Investigate and
+remediate or document applicability before launch; do not run a forced
+breaking dependency downgrade.
 
 ---
 

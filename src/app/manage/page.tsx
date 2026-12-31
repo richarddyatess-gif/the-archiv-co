@@ -1,0 +1,66 @@
+import type { Metadata } from "next";
+import { z } from "zod";
+import { GalleryShell } from "@/components/gallery-shell";
+import { requireBusinessAdministrator } from "@/lib/auth/admin";
+import { getInvitationEmailConfig, invitationsEnabled } from "@/lib/affiliate/config";
+import { formatInvitationExpiry } from "@/lib/affiliate/email";
+import { inviteAffiliate, revokeInvitation } from "./actions";
+
+export const metadata: Metadata = { title: "Business administration", robots: { index: false, follow: false } };
+export const dynamic = "force-dynamic";
+
+const notices: Record<string, string> = {
+  "invalid-email": "Enter a valid email address.",
+  "already-partner": "This account is already an affiliate partner.",
+  "delivery-unknown": "Email delivery could not be confirmed. Retry using the same address.",
+  "delivery-accepted": "The email provider accepted the invitation for delivery.",
+  "invalid-invitation": "This invitation cannot be revoked.",
+  revoked: "The invitation has been revoked.",
+};
+
+export default async function BusinessAdminPage({ searchParams }: { searchParams: Promise<{ notice?: string }> }) {
+  const client = await requireBusinessAdministrator();
+  const enabled = invitationsEnabled();
+  const delivery = getInvitationEmailConfig();
+  const { notice } = await searchParams;
+  const message = typeof notice === "string" && Object.hasOwn(notices, notice) ? notices[notice] : undefined;
+  const invitationListSchema = z.array(z.object({
+    invitation_id: z.string().uuid(),
+    recipient_email: z.string().email(),
+    expires_at: z.string().datetime({ offset: true }),
+    status: z.enum(["pending", "accepted", "revoked", "expired"]),
+  }));
+  let invitations: z.infer<typeof invitationListSchema> = [];
+  if (enabled) {
+    const { data, error } = await client.rpc("list_affiliate_invitations");
+    if (error) throw new Error("Unable to load affiliate invitations.");
+    invitations = invitationListSchema.parse(data);
+  }
+  return <GalleryShell><section className="gallery-section gallery-account">
+    <p className="gallery-eyebrow">THE ARCHIV CO. / BUSINESS ADMINISTRATION</p>
+    <h1>Affiliate <em>invitations.</em></h1>
+    <p>Invite a partner by email. Invitations expire seven days after they are created.</p>
+    <p>Referral codes, sales tracking and commission management are not available yet.</p>
+    {message && <p className="account-notice" role="status">{message}</p>}
+    {enabled && delivery ? <div className="account-forms"><form action={inviteAffiliate}>
+      <label>Partner email <input name="email" type="email" autoComplete="email" required maxLength={254} /></label>
+      <button className="account-button" type="submit">SEND INVITATION</button>
+    </form></div> : <p>Affiliate invitations are not enabled and configured. See the development guide for setup.</p>}
+    {enabled && <div className="affiliate-invitations">
+      <h2>Recent invitations</h2>
+      <p>Showing up to 100 recent invitations. Pending means awaiting acceptance, not proof of delivery. To retry an unconfirmed delivery, enter the same email above; the provider may deduplicate retries for 24 hours.</p>
+      {invitations.length === 0 ? <p>No invitations yet.</p> : <ul>
+        {invitations.map((invitation) => <li key={invitation.invitation_id}>
+          <div>
+            <strong>{invitation.recipient_email}</strong>
+            <p>{invitation.status.toUpperCase()} / EXPIRES {formatInvitationExpiry(invitation.expires_at)}</p>
+          </div>
+          {invitation.status === "pending" && <form action={revokeInvitation}>
+            <input type="hidden" name="invitationId" value={invitation.invitation_id} />
+            <button className="account-button" type="submit">REVOKE</button>
+          </form>}
+        </li>)}
+      </ul>}
+    </div>}
+  </section></GalleryShell>;
+}
