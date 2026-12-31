@@ -19,6 +19,6 @@ export default async function CollectionPage({ params }: { params: Promise<{ id:
   return <GalleryShell><section className="gallery-section gallery-list">
     <p className="gallery-eyebrow">THE ARCHIV CO. / COLLECTION</p>
     <div className="gallery-list-heading"><h1>{collection.title}</h1>{collection.description && <p>{collection.description}</p>}</div>
-    <ArtworkGrid artworks={(artworks ?? []).filter((artwork) => artwork.collectionId === id && !artwork.sold)} empty="Artwork from this collection will be shared here soon." />
+    <ArtworkGrid artworks={(artworks ?? []).filter((artwork) => artwork.collectionId === id)} empty="Artwork from this collection will be shared here soon." />
   </section></GalleryShell>;
 }

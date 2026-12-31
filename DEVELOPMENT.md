@@ -13,16 +13,16 @@ public editorial content and images, add Supabase PostgreSQL and authentication
 for private business data, and use Stripe-hosted checkout. These services
 have not yet been connected or implemented. The owner has created a Supabase
 project and has a Stripe account, but neither integration has been verified.
-Do not put customer, order or
-commission information in the public Sanity dataset. Preserve existing
-content until its migration or retirement has been agreed.
+Do not put customer, order or commission information in the public Sanity
+dataset. Preserve existing content until its migration or retirement has
+been agreed.
 
 ### Planned milestones
 
 1. Define product and collection content and migrate existing artwork
    deliberately. Redesign the site as an accessible light gallery with an
-   artwork collection and sold archive, without presenting unavailable
-   account, checkout or referral features as operational.
+   artwork collection and clearly labelled sold work, without presenting
+   unavailable account, checkout or referral features as operational.
 2. Connect Supabase and Stripe. Implement private customer accounts,
    server-validated prices, inventory, shipping, order history and secure
    checkout. Keep monetary amounts as integer minor units with an explicit
@@ -37,7 +37,9 @@ content until its migration or retirement has been agreed.
    BACS, with the account showing earnings and payment
    status; do not collect bank details in the site without a separate
    security and privacy design. Confirm eligible order amounts and privacy
-   disclosures before launch.
+   disclosures before launch. The owner wants individual accounts for people
+   or businesses and administrator-controlled dashboard colour, profile
+   image and welcome message; these features are not implemented yet.
 4. Test customer and administrator journeys, including authorization,
    concurrent purchases, payment failures, webhook retries, refunds,
    cancellation, commission reversals and mobile accessibility. Deploy only
@@ -71,20 +73,39 @@ data access, inventory and commission management still need implementation.
 The local gallery uses existing `printArtwork` records without modifying their
 stored content. In Studio they appear under **Artwork**. Existing entries
 remain visible in the collection; select Original artwork or Print to place
-them in the corresponding category. Additional images, dimensions, medium,
-shipping, homepage featuring and the sold/archive flag can be edited there.
-Mark previously sold work as sold to display it in the archive. This is an
-editorial flag, not live inventory; replace it with transactional inventory
-before enabling checkout. Existing photography and design-project records
-are preserved in Sanity but are not automatically represented as artwork.
-Published changes normally refresh within about a minute.
+them in the corresponding category. Create independent categories under
+**Additional artwork categories**, publish them, then associate them with
+artwork under **Additional categories**. Each published category appears in
+the navigation. Images, dimensions, medium, shipping, homepage featuring and
+the sold flag can also be edited in Studio. Sold work remains in its
+categories and displays SOLD. This is an editorial flag, not live inventory;
+replace it with transactional inventory before enabling checkout. Existing
+photography and design-project records are preserved in Sanity but are not
+automatically represented as artwork. Published changes normally refresh
+within about a minute.
 
-The new local routes are `/`, `/shop`, `/originals`, `/prints`, `/archive`,
-`/about`, `/account`, `/collections/[id]` and `/artwork/[id]`; previous Studios and Designs URLs
-temporarily redirect home. The account page explicitly states that accounts
+The local routes are `/`, `/shop`, `/originals`, `/prints`, `/about`,
+`/account`, `/categories/[id]`, `/collections/[id]` and `/artwork/[id]`;
+previous Studios and Designs URLs temporarily redirect home and `/archive`
+redirects to the collection. The account page explicitly states that accounts
 and referrals are not available. There is no checkout or newsletter signup.
-The gallery currently fetches all artwork, so pagination is needed as it
-grows. The redesign has not yet been deployed.
+The gallery currently fetches all artwork and categories, so pagination and
+navigation scaling are needed as they grow. The redesign has not yet been
+deployed.
+
+### Motion direction
+
+Use restrained, original gallery motion that keeps the work legible and
+respects reduced-motion settings. The existing CSS handles entrance and hover
+effects; Motion is already available where more complex interaction is needed.
+React Bits' [component index](https://reactbits.dev/get-started/index)
+includes image and text effects that can serve as inspiration. Its
+[licence](https://github.com/DavidHDev/react-bits/blob/main/LICENSE.md) allows
+commercial website use subject to its notice and Commons Clause restrictions;
+it is not unrestricted MIT. No React Bits source has been copied into this
+gallery. [GSAP](https://gsap.com/community/standard-license/) also permits
+ordinary commercial website use under its separate licence, but is not
+currently needed or installed.
 
 ---
 

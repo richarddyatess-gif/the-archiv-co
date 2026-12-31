@@ -19,7 +19,7 @@ export default async function ArtworkPage({ params }: { params: Promise<{ id: st
   return (
     <GalleryShell>
       <article className="gallery-section artwork-detail">
-        <Link className="gallery-link" href={artwork.sold ? "/archive" : "/shop"}>← {artwork.sold ? "THE ARCHIVE" : "THE COLLECTION"}</Link>
+        <Link className="gallery-link" href="/shop">← THE COLLECTION</Link>
         <div className="artwork-detail-layout">
           <div className="artwork-detail-images">
             <div className="artwork-detail-image"><PortfolioImage image={artwork.image} sizes="(max-width: 700px) 100vw, 60vw" /></div>
@@ -28,7 +28,7 @@ export default async function ArtworkPage({ params }: { params: Promise<{ id: st
           <div className="artwork-detail-copy">
             <p className="gallery-eyebrow">{artwork.collection || "THE ARCHIV CO. / ARTWORK"}</p>
             <h1>{artwork.title}</h1>
-            {artwork.sold ? <p className="detail-sold">SOLD / ARCHIVED</p> : artwork.price && <p className="detail-price">{artwork.price}</p>}
+            {artwork.sold ? <p className="detail-sold">SOLD</p> : artwork.price && <p className="detail-price">{artwork.price}</p>}
             {artwork.description && <p className="detail-description">{artwork.description}</p>}
             <dl>
               {artwork.medium && <><dt>Medium</dt><dd>{artwork.medium}</dd></>}

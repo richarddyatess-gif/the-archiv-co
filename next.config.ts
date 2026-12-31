@@ -5,6 +5,7 @@ const nextConfig: NextConfig = {
     return [
       { source: "/studios/:path*", destination: "/", permanent: false },
       { source: "/designs/:path*", destination: "/", permanent: false },
+      { source: "/archive/:path*", destination: "/shop", permanent: false },
     ];
   },
 };

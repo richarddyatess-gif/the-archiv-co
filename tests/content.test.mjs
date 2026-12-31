@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { after, test } from "node:test";
-import { getDesignProject, getDesignProjects, getGalleryArtwork, getGalleryCollections, getPhotographs, getPrints } from "../src/sanity/content.ts";
+import { getDesignProject, getDesignProjects, getGalleryArtwork, getGalleryCategories, getGalleryCollections, getPhotographs, getPrints } from "../src/sanity/content.ts";
 
 const originalFetch = globalThis.fetch;
 const originalProject = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID;
@@ -59,7 +59,7 @@ test("failed requests and images from other hosts are rejected", async () => {
 
 test("gallery accepts existing uncategorised work and explicit sold originals", async () => {
   const base = {
-    image, description: "", price: "", options: "", collection: "", collectionId: "",
+    image, description: "", price: "", options: "", collection: "", collectionId: "", categoryIds: [],
     dimensions: "", medium: "", shipping: "", images: [], featured: false,
     createdAt: "2026-01-01T00:00:00Z",
   };
@@ -78,6 +78,7 @@ test("gallery accepts existing uncategorised work and explicit sold originals", 
   assert.equal(artworks[1].sold, true);
   assert.equal(requested.searchParams.get("perspective"), "published");
   assert.match(requested.searchParams.get("query"), /coalesce\(sold, false\)/);
+  assert.match(requested.searchParams.get("query"), /coalesce\(additionalCategories\[\]._ref, \[\]\)/);
 });
 
 test("gallery fetches published collections including those without cover images", async () => {
@@ -90,4 +91,17 @@ test("gallery fetches published collections including those without cover images
   };
   assert.equal((await getGalleryCollections())[0].image, null);
   assert.equal(requested.searchParams.get("perspective"), "published");
+});
+
+test("additional categories are fetched from published content", async () => {
+  let requested;
+  globalThis.fetch = async (input) => {
+    requested = new URL(input);
+    return new Response(JSON.stringify({
+      result: [{ _id: "photographic", title: "Photography", description: "" }],
+    }), { status: 200 });
+  };
+  assert.equal((await getGalleryCategories())[0].title, "Photography");
+  assert.equal(requested.searchParams.get("perspective"), "published");
+  assert.match(requested.searchParams.get("query"), /artCategory/);
 });

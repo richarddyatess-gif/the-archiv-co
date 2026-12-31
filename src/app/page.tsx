@@ -49,7 +49,6 @@ export default async function Home() {
       <section className="gallery-section gallery-paths">
         <Link href="/originals"><span>01 / ONE OF ONE</span><strong>Originals <span>↗</span></strong></Link>
         <Link href="/prints"><span>02 / EDITIONS</span><strong>Prints <span>↗</span></strong></Link>
-        <Link href="/archive"><span>03 / PAST WORK</span><strong>The archive <span>↗</span></strong></Link>
       </section>
     </GalleryShell>
   );

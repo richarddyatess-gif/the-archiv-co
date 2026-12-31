@@ -49,6 +49,7 @@ export type DesignProjectSummary = z.infer<typeof projectSummarySchema>;
 const galleryArtworkSchema = artworkSchema.extend({
   collectionId: z.string(),
   category: z.enum(["", "original", "print"]),
+  categoryIds: z.array(z.string()),
   dimensions: z.string(),
   medium: z.string(),
   shipping: z.string(),
@@ -59,6 +60,11 @@ const galleryArtworkSchema = artworkSchema.extend({
 });
 export type GalleryArtwork = z.infer<typeof galleryArtworkSchema>;
 export type GalleryCollection = z.infer<typeof collectionSchema>;
+const galleryCategorySchema = z.object({
+  _id: z.string(),
+  title: z.string().min(1),
+  description: z.string(),
+});
 
 const imageProjection = `{alt, "url": asset->url}`;
 const projectSummaryProjection = `{
@@ -112,7 +118,7 @@ export function getGalleryArtwork() {
     _id, title, "image": image${imageProjection}, "description": coalesce(description, ""),
     "price": coalesce(price, ""), "options": coalesce(options, ""),
     "collection": coalesce(collection->title, ""), "collectionId": coalesce(collection->_id, ""),
-    "category": coalesce(category, ""),
+    "category": coalesce(category, ""), "categoryIds": coalesce(additionalCategories[]._ref, []),
     "dimensions": coalesce(dimensions, ""), "medium": coalesce(medium, ""),
     "shipping": coalesce(shipping, ""), "images": coalesce(images[]{_key, alt, "url": asset->url}, []),
     "featured": coalesce(featured, false), "sold": coalesce(sold, false), "createdAt": _createdAt
@@ -123,6 +129,12 @@ export function getGalleryCollections() {
   return querySanity(`*[_type == "printCollection"] | order(order asc, _createdAt desc) {
     _id, title, "description": coalesce(description, ""), "image": image${imageProjection}
   }`, z.array(collectionSchema));
+}
+
+export function getGalleryCategories() {
+  return querySanity(`*[_type == "artCategory"] | order(order asc, _createdAt desc) {
+    _id, title, "description": coalesce(description, "")
+  }`, z.array(galleryCategorySchema));
 }
 
 export function getPhotographs() {

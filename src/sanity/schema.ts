@@ -36,6 +36,17 @@ const printCollection = defineType({
   ],
 });
 
+const artCategory = defineType({
+  name: "artCategory",
+  title: "Additional artwork categories",
+  type: "document",
+  fields: [
+    defineField({ name: "title", title: "Category name", type: "string", validation: (rule) => rule.required() }),
+    defineField({ name: "description", title: "Description", type: "text", rows: 3 }),
+    orderField,
+  ],
+});
+
 const printArtwork = defineType({
   name: "printArtwork",
   title: "Artwork",
@@ -54,6 +65,14 @@ const printArtwork = defineType({
       options: { list: [{ title: "Original artwork", value: "original" }, { title: "Print", value: "print" }] },
       description: "Choose a category to include this work in the Originals or Prints page.",
     }),
+    defineField({
+      name: "additionalCategories",
+      title: "Additional categories",
+      description: "Add independent categories created in the content studio.",
+      type: "array",
+      of: [defineArrayMember({ type: "reference", to: [{ type: "artCategory" }] })],
+      validation: (rule) => rule.unique(),
+    }),
     defineField({ name: "dimensions", title: "Dimensions", type: "string" }),
     defineField({ name: "medium", title: "Medium and materials", type: "string" }),
     defineField({ name: "shipping", title: "Shipping information", type: "text", rows: 3 }),
@@ -61,10 +80,10 @@ const printArtwork = defineType({
     defineField({ name: "featured", title: "Feature on the homepage", type: "boolean", initialValue: false }),
     defineField({
       name: "sold",
-      title: "Sold and archived",
+      title: "Sold",
       type: "boolean",
       initialValue: false,
-      description: "Mark previously sold work for the public archive. Online inventory is not yet connected.",
+      description: "Mark sold work in its category. Online inventory is not yet connected.",
     }),
     orderField,
   ],
@@ -110,4 +129,4 @@ const designProject = defineType({
   ],
 });
 
-export const schemaTypes = [portfolioImage, printCollection, printArtwork, photograph, designProject];
+export const schemaTypes = [portfolioImage, printCollection, artCategory, printArtwork, photograph, designProject];
