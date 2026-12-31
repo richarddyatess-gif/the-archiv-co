@@ -10,7 +10,7 @@ const dataset = process.env.NEXT_PUBLIC_SANITY_DATASET;
 const config = projectId && dataset
   ? defineConfig({
       name: "the-archiv-co",
-      title: "THE ARCHIV CO. / Content",
+      title: `THE ARCHIV CO. / Content (${dataset})`,
       projectId,
       dataset,
       basePath: "/admin",
