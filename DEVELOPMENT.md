@@ -31,15 +31,23 @@ been agreed.
 3. Implement referral links, attribution and commission administration
    server-side. The owner wants configurable default and individual partner
    rates; the starting rate is undecided. Partner links remain active until
-   disabled by the owner, with referral clicks attributed for 30 days.
-   Commission becomes eligible after 28 days from delivery, provided the
-   order remains eligible. Payments to partners will be made manually by
+   disabled by the owner, with referral clicks attributed for 30 days. Only
+   one partner is credited per order. A valid code entered at checkout takes
+   priority over a tracked link; otherwise the most recently clicked eligible
+   link wins. An affiliate may earn on multiple separate
+   orders by the same customer, but no more than once for the same order.
+   The commission basis is the artwork amount after discounts, excluding
+   shipping and taxes. Commission becomes eligible after 28 days from
+   delivery, provided the order remains eligible; any partial or full refund
+   cancels commission for the order. Payments to partners will be made manually by
    BACS, with the account showing earnings and payment
    status; do not collect bank details in the site without a separate
    security and privacy design. Confirm eligible order amounts and privacy
    disclosures before launch. The owner wants individual accounts for people
    or businesses and administrator-controlled dashboard colour, profile
    image and welcome message; these features are not implemented yet.
+   Confirm how paid commission reversals are handled and other exceptional
+   cases before implementation.
 4. Test customer and administrator journeys, including authorization,
    concurrent purchases, payment failures, webhook retries, refunds,
    cancellation, commission reversals and mobile accessibility. Deploy only
