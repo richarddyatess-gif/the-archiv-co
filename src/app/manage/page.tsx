@@ -25,6 +25,8 @@ const notices: Record<string, string> = {
   "stripe-connected": "Stripe sandbox connection verified. Payments are not enabled.",
   "stripe-key-missing": "Add a Stripe test key to the local configuration before checking the connection.",
   "stripe-connection-error": "The Stripe sandbox connection could not be verified. Check the test key and its permissions.",
+  "signout-error": "Sign-out failed. Please try again.",
+  "password-updated": "Your password has been updated.",
 };
 
 export default async function BusinessAdminPage({ searchParams }: { searchParams: Promise<{ notice?: string }> }) {

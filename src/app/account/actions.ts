@@ -47,10 +47,10 @@ export async function signUp(form: FormData) {
   redirect("/account?notice=check-email");
 }
 
-export async function signOut() {
+export async function signOut(form: FormData) {
   const client = await createAuthClient(true);
   const { error } = await client.auth.signOut();
-  if (error) redirect("/account?notice=signout-error");
+  if (error) redirect(form.get("from") === "manage" ? "/manage?notice=signout-error" : "/account?notice=signout-error");
   redirect("/account");
 }
 

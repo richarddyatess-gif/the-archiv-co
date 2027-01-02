@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { signOut } from "@/app/account/actions";
 import { GalleryShell } from "@/components/gallery-shell";
 import { nativeArtworkDraftsEnabled } from "@/lib/artwork/config";
 import { inventoryManagementEnabled } from "@/lib/inventory/config";
@@ -25,6 +26,10 @@ export async function ManageShell({ active, children }: { active: ManagePage; ch
           <Link key={link.href} href={link.href} aria-current={active === link.href ? "page" : undefined}>{link.label}</Link>)}
         <Link href="/admin">Content studio</Link>
       </nav>
+      <form action={signOut}>
+        <input type="hidden" name="from" value="manage" />
+        <button className="account-button" type="submit">SIGN OUT</button>
+      </form>
     </aside>
     <div className="manage-content">{children}</div>
   </div></GalleryShell>;

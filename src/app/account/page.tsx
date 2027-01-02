@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { GalleryShell } from "@/components/gallery-shell";
+import { isBusinessAdministrator } from "@/lib/auth/admin";
 import { getAuthConfig } from "@/lib/auth/config";
+import { createAuthClient } from "@/lib/auth/server";
 import { getCurrentUser } from "@/lib/auth/user";
 import { signIn, signOut, signUp } from "./actions";
 
@@ -26,6 +29,10 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
   const message = typeof notice === "string" && Object.hasOwn(notices, notice) ? notices[notice] : undefined;
   const config = getAuthConfig();
   const user = config ? await getCurrentUser() : null;
+
+  if (user && await isBusinessAdministrator(await createAuthClient(), user.id)) {
+    redirect(notice === "password-updated" ? "/manage?notice=password-updated" : "/manage");
+  }
 
   return <GalleryShell><section className="gallery-section gallery-account">
     <p className="gallery-eyebrow">THE ARCHIV CO. / ACCOUNT</p>

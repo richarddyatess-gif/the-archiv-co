@@ -97,6 +97,8 @@ access and customer denial were verified there. Manual SQL Editor execution
 does not record migration history, which must be reconciled before using a
 migration CLI. Do not apply the migration or grant production access without
 review and authorization.
+Signed-in administrators visiting the account page are sent to `/manage`,
+where they can also sign out. Customer accounts remain on the account page.
 
 ### Gallery redesign in progress
 
