@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { z } from "zod";
-import { GalleryShell } from "@/components/gallery-shell";
+import { ManageShell } from "@/components/manage-shell";
 import { requireBusinessAdministrator } from "@/lib/auth/admin";
 import { formatPounds } from "@/lib/money";
 import { shippingManagementEnabled } from "@/lib/shipping/config";
@@ -61,7 +61,7 @@ export default async function ShippingPage({ searchParams }: { searchParams: Pro
   const { notice } = await searchParams;
   const message = typeof notice === "string" && Object.hasOwn(notices, notice) ? notices[notice] : undefined;
 
-  return <GalleryShell><section className="gallery-section gallery-account">
+  return <ManageShell active="/manage/shipping"><section className="gallery-section gallery-account">
     <Link className="gallery-link" href="/manage">← BUSINESS ADMINISTRATION</Link>
     <h1>Shipping <em>settings.</em></h1>
     <p>Prepare flat delivery options charged once per order for the UK and international destinations.</p>
@@ -71,5 +71,5 @@ export default async function ShippingPage({ searchParams }: { searchParams: Pro
       <ShippingForm />
       {rates.map((rate) => <ShippingForm key={`${rate.id}:${rate.revision}`} rate={rate} />)}
     </div>
-  </section></GalleryShell>;
+  </section></ManageShell>;
 }

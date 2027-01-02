@@ -3,10 +3,12 @@ import { GalleryShell } from "@/components/gallery-shell";
 import { ArtworkGrid } from "@/components/gallery-artwork";
 import { PortfolioImage } from "@/components/portfolio-image";
 import { getGalleryArtwork, getGalleryCollections } from "@/sanity/content";
+import { getNativePublications } from "@/lib/artwork/publication";
+import { nativeToGallery, type GalleryCardArtwork } from "@/lib/artwork/catalog";
 
 export default async function Home() {
-  const [artworks, collections] = await Promise.all([getGalleryArtwork(), getGalleryCollections()]);
-  const current = (artworks ?? []).filter((artwork) => !artwork.sold);
+  const [artworks, collections, native] = await Promise.all([getGalleryArtwork(), getGalleryCollections(), getNativePublications()]);
+  const current: GalleryCardArtwork[] = [...(artworks ?? []), ...native.map(nativeToGallery)].filter((artwork) => !artwork.sold);
   const featured = current.find((artwork) => artwork.featured) ?? current[0];
   const latest = [...current].sort((a, b) => b.createdAt.localeCompare(a.createdAt)).slice(0, 3);
   const originals = current.filter((artwork) => artwork.category === "original").slice(0, 3);
@@ -20,7 +22,7 @@ export default async function Home() {
           <Link className="gallery-link" href="/shop">EXPLORE THE COLLECTION <span aria-hidden="true">↗</span></Link>
         </div>
         <div className="gallery-hero-art">
-          {featured ? <Link href={`/artwork/${encodeURIComponent(featured._id)}`} aria-label={`View ${featured.title}`}><PortfolioImage image={featured.image} sizes="(max-width: 700px) 100vw, 55vw" preload /><span>{featured.title} <span aria-hidden="true">↗</span></span></Link> : <div className="hero-empty"><span>THE ARCHIV CO.</span><p>A SPACE FOR WHAT&apos;S NEXT.</p></div>}
+          {featured ? <Link href={featured.href ?? `/artwork/${encodeURIComponent(featured._id)}`} aria-label={`View ${featured.title}`}><PortfolioImage image={featured.image} sizes="(max-width: 700px) 100vw, 55vw" preload /><span>{featured.title} <span aria-hidden="true">↗</span></span></Link> : <div className="hero-empty"><span>THE ARCHIV CO.</span><p>A SPACE FOR WHAT&apos;S NEXT.</p></div>}
         </div>
       </section>
       <section className="gallery-section gallery-latest">

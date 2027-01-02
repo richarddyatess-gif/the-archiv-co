@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { z } from "zod";
-import { GalleryShell } from "@/components/gallery-shell";
+import { ManageShell } from "@/components/manage-shell";
 import { requireBusinessAdministrator } from "@/lib/auth/admin";
 import { formatPounds } from "@/lib/money";
 import { inventoryManagementEnabled } from "@/lib/inventory/config";
@@ -35,7 +35,7 @@ export default async function InventoryPage({ searchParams }: { searchParams: Pr
   const { notice } = await searchParams;
   const message = typeof notice === "string" && Object.hasOwn(notices, notice) ? notices[notice] : undefined;
 
-  return <GalleryShell><section className="gallery-section gallery-account">
+  return <ManageShell active="/manage/inventory"><section className="gallery-section gallery-account">
     <Link className="gallery-link" href="/manage">← BUSINESS ADMINISTRATION</Link>
     <h1>Artwork <em>inventory.</em></h1>
     <p>Prepare prices and quantities for each published original or print. Purchasing is not enabled.</p>
@@ -62,5 +62,5 @@ export default async function InventoryPage({ searchParams }: { searchParams: Pr
             </form>;
           })}
         </div>}
-  </section></GalleryShell>;
+  </section></ManageShell>;
 }

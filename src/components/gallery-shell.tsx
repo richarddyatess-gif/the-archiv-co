@@ -2,6 +2,11 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { getGalleryCategories } from "@/sanity/content";
+import { BasketButton, BasketProvider } from "@/components/basket";
+import { basketEnabled } from "@/lib/artwork/config";
+import { getNativePublications } from "@/lib/artwork/publication";
+import { getCurrentUser } from "@/lib/auth/user";
+import { checkoutPreviewEnabled } from "@/lib/checkout/config";
 
 const links = [
   ["/", "Home"],
@@ -11,8 +16,14 @@ const links = [
 ];
 
 export async function GalleryShell({ children }: { children: ReactNode }) {
-  const categories = await getGalleryCategories();
-  return (
+  const enabled = basketEnabled();
+  const checkoutPreview = checkoutPreviewEnabled();
+  const [categories, products, user] = await Promise.all([
+    getGalleryCategories(),
+    enabled ? getNativePublications() : [],
+    enabled ? getCurrentUser() : null,
+  ]);
+  const content = (
     <div className="gallery-site">
       <a className="gallery-skip" href="#main">Skip to content</a>
       <header className="gallery-header">
@@ -28,6 +39,7 @@ export async function GalleryShell({ children }: { children: ReactNode }) {
               <circle cx="12" cy="8" r="3.5" /><path d="M5 20c0-4 3.1-6.5 7-6.5s7 2.5 7 6.5" />
             </svg>
           </Link>
+          {enabled && <BasketButton />}
         </nav>
       </header>
       <main id="main">{children}</main>
@@ -38,4 +50,5 @@ export async function GalleryShell({ children }: { children: ReactNode }) {
       </footer>
     </div>
   );
+  return enabled ? <BasketProvider key={user?.id ?? "guest"} userId={user?.id ?? null} products={products} checkoutPreview={checkoutPreview}>{content}</BasketProvider> : content;
 }

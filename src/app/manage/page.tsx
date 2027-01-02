@@ -1,13 +1,16 @@
 import type { Metadata } from "next";
 import { z } from "zod";
 import Link from "next/link";
-import { GalleryShell } from "@/components/gallery-shell";
+import { ManageShell } from "@/components/manage-shell";
 import { requireBusinessAdministrator } from "@/lib/auth/admin";
 import { getInvitationEmailConfig, invitationsEnabled } from "@/lib/affiliate/config";
 import { formatInvitationExpiry } from "@/lib/affiliate/email";
 import { inventoryManagementEnabled } from "@/lib/inventory/config";
 import { shippingManagementEnabled } from "@/lib/shipping/config";
+import { nativeArtworkDraftsEnabled } from "@/lib/artwork/config";
+import { stripeTestCheckoutEnabled, stripeTestConnectionEnabled } from "@/lib/checkout/stripe-config";
 import { inviteAffiliate, revokeInvitation } from "./actions";
+import { checkStripeTestConnection } from "./stripe-actions";
 
 export const metadata: Metadata = { title: "Business administration", robots: { index: false, follow: false } };
 export const dynamic = "force-dynamic";
@@ -19,6 +22,9 @@ const notices: Record<string, string> = {
   "delivery-accepted": "The email provider accepted the invitation for delivery.",
   "invalid-invitation": "This invitation cannot be revoked.",
   revoked: "The invitation has been revoked.",
+  "stripe-connected": "Stripe sandbox connection verified. Payments are not enabled.",
+  "stripe-key-missing": "Add a Stripe test key to the local configuration before checking the connection.",
+  "stripe-connection-error": "The Stripe sandbox connection could not be verified. Check the test key and its permissions.",
 };
 
 export default async function BusinessAdminPage({ searchParams }: { searchParams: Promise<{ notice?: string }> }) {
@@ -39,15 +45,22 @@ export default async function BusinessAdminPage({ searchParams }: { searchParams
     if (error) throw new Error("Unable to load affiliate invitations.");
     invitations = invitationListSchema.parse(data);
   }
-  return <GalleryShell><section className="gallery-section gallery-account">
+  return <ManageShell active="/manage"><section className="gallery-section gallery-account">
     <p className="gallery-eyebrow">THE ARCHIV CO. / BUSINESS ADMINISTRATION</p>
     <h1>Business <em>administration.</em></h1>
+    {message && <p className="account-notice" role="status">{message}</p>}
+    {nativeArtworkDraftsEnabled() && <p><Link className="account-text-link" href="/manage/artwork">Manage products and artwork</Link></p>}
     {inventoryManagementEnabled() && <p><Link className="account-text-link" href="/manage/inventory">Manage artwork inventory</Link></p>}
     {shippingManagementEnabled() && <p><Link className="account-text-link" href="/manage/shipping">Manage shipping settings</Link></p>}
+    {stripeTestCheckoutEnabled() && <p><Link className="account-text-link" href="/manage/test-orders">View sandbox orders</Link></p>}
+    {stripeTestConnectionEnabled() && <section>
+      <h2>Stripe sandbox</h2>
+      <p>Local test connection only. No payment is taken and checkout is not connected yet.</p>
+      <form action={checkStripeTestConnection}><button className="account-button" type="submit">CHECK TEST CONNECTION</button></form>
+    </section>}
     <h2>Affiliate invitations</h2>
     <p>Invite a partner by email. Invitations expire seven days after they are created.</p>
     <p>Referral codes, sales tracking and commission management are not available yet.</p>
-    {message && <p className="account-notice" role="status">{message}</p>}
     {enabled && delivery ? <div className="account-forms"><form action={inviteAffiliate}>
       <label>Partner email <input name="email" type="email" autoComplete="email" required maxLength={254} /></label>
       <button className="account-button" type="submit">SEND INVITATION</button>
@@ -68,5 +81,5 @@ export default async function BusinessAdminPage({ searchParams }: { searchParams
         </li>)}
       </ul>}
     </div>}
-  </section></GalleryShell>;
+  </section></ManageShell>;
 }

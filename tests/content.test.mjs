@@ -68,7 +68,10 @@ test("gallery accepts existing uncategorised work and explicit sold originals", 
     requested = new URL(input);
     return new Response(JSON.stringify({
       result: [
-        { ...base, _id: "legacy", title: "Existing artwork", category: "", sold: false },
+        { ...base, _id: "legacy", title: "Existing artwork", category: "", sold: false, images: [
+          { ...image, _key: "first", url: "https://cdn.sanity.io/images/demo/production/first.jpg" },
+          { ...image, _key: "second", url: "https://cdn.sanity.io/images/demo/production/second.jpg" },
+        ] },
         { ...base, _id: "sold", title: "Sold work", category: "original", sold: true },
       ],
     }), { status: 200 });
@@ -76,9 +79,11 @@ test("gallery accepts existing uncategorised work and explicit sold originals", 
   const artworks = await getGalleryArtwork();
   assert.equal(artworks[0].category, "");
   assert.equal(artworks[1].sold, true);
+  assert.deepEqual(artworks[0].images.map((item) => item._key), ["first", "second"]);
   assert.equal(requested.searchParams.get("perspective"), "published");
   assert.match(requested.searchParams.get("query"), /coalesce\(sold, false\)/);
   assert.match(requested.searchParams.get("query"), /coalesce\(additionalCategories\[\]._ref, \[\]\)/);
+  assert.match(requested.searchParams.get("query"), /coalesce\(images\[\]/);
 });
 
 test("gallery fetches published collections including those without cover images", async () => {
