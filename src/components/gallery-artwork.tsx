@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { PortfolioImage } from "@/components/portfolio-image";
+import { ArtworkRolloverImage, PortfolioImage } from "@/components/portfolio-image";
 import type { GalleryArtwork } from "@/sanity/content";
 
 export function ArtworkGrid({ artworks, empty }: { artworks: GalleryArtwork[]; empty: string }) {
@@ -11,6 +11,7 @@ export function ArtworkGrid({ artworks, empty }: { artworks: GalleryArtwork[]; e
           <Link href={`/artwork/${encodeURIComponent(artwork._id)}`}>
             <div className="artwork-image">
               <PortfolioImage image={artwork.image} sizes="(max-width: 700px) 90vw, 33vw" />
+              {artwork.images[0] && <ArtworkRolloverImage key={artwork.images[0].url} image={artwork.images[0]} sizes="(max-width: 700px) 90vw, 33vw" />}
               {artwork.sold && <span className="artwork-sold">SOLD</span>}
             </div>
             <div className="artwork-caption">
